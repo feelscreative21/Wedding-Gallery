@@ -1,1 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Photo Selection</title>
+<style>
+body{
+  margin:0;
+  font-family: 'Georgia', serif;
+  background:#faf7f5;
+  color:#333;
+}
+header{
+  padding:20px;
+  text-align:center;
+  border-bottom:1px solid #e5e5e5;
+}
+h1{margin:0;font-size:22px;}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:12px;
+  padding:15px;
+}
+.card{
+  position:relative;
+  border-radius:8px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+.card img{
+  width:100%;
+  display:block;
+}
+.card input{
+  position:absolute;
+  top:8px;
+  left:8px;
+  width:22px;
+  height:22px;
+}
+footer{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:12px;
+  background:#fff;
+  border-top:1px solid #ddd;
+}
+button{
+  width:100%;
+  padding:14px;
+  font-size:16px;
+  background:#25D366;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+}
+</style>
+</head>
+<body>
 
+<header>
+  <h1>Pilih Foto Wedding Anda</h1>
+  <p>Centang foto yang ingin dicetak</p>
+</header>
+
+<div class="gallery" id="gallery"></div>
+
+<footer>
+  <button onclick="sendWA()">Kirim Pilihan ke WhatsApp</button>
+</footer>
+
+<script>
+const PHOTOS = [
+  {name:"IMG_001.jpg", url:"https://picsum.photos/400?1"},
+  {name:"IMG_002.jpg", url:"https://picsum.photos/400?2"},
+  {name:"IMG_003.jpg", url:"https://picsum.photos/400?3"},
+  {name:"IMG_004.jpg", url:"https://picsum.photos/400?4"}
+];
+
+const gallery = document.getElementById('gallery');
+PHOTOS.forEach(p=>{
+  gallery.innerHTML += `
+  <div class="card">
+    <input type="checkbox" value="${p.name}">
+    <img src="${p.url}">
+  </div>`;
+});
+
+function sendWA(){
+  const selected = [...document.querySelectorAll('input:checked')]
+    .map(i=>i.value)
+    .join('%0A');
+
+  if(!selected){
+    alert('Pilih minimal 1 foto');
+    return;
+  }
+
+  const phone = '6282158130130';
+  const msg = `Halo, ini pilihan foto saya:%0A${selected}`;
+  window.open(`https://wa.me/${phone}?text=${msg}`,'_blank');
+}
+</script>
+
+</body>
+</html>
